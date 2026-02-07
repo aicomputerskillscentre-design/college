@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Punjab College of Technology - Admission Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --success-color: #27ae60;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo i {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            line-height: 1.2;
+        }
+        
+        .logo span {
+            color: var(--secondary-color);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 0;
+            position: relative;
+        }
+        
+        nav a:hover {
+            color: var(--secondary-color);
+        }
+        
+        nav a.active {
+            color: var(--secondary-color);
+        }
+        
+        nav a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--secondary-color);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.9), rgba(44, 62, 80, 0.8)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .hero h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            border: 2px solid var(--secondary-color);
+        }
+        
+        .cta-button:hover {
+            background-color: transparent;
+            transform: translateY(-3px);
+        }
+        
+        /* Main Content */
+        main {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--primary-color);
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary-color);
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        /* Tabs for navigation */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .tab-btn {
+            padding: 12px 25px;
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .tab-btn:hover {
+            background-color: #f0f0f0;
+        }
+        
+        .tab-btn.active {
+            background-color: var(--secondary-color);
+            color: white;
+            border-color: var(--secondary-color);
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* College Info */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .info-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+        
+        .info-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .info-card i {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+        
+        .info-card h3 {
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+        
+        /* Subjects Section */
+        .subjects-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        
+        .subject-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--secondary-color);
+        }
+        
+        .subject-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .subject-card h3 i {
+            color: var(--secondary-color);
+        }
+        
+        .subject-card p {
+            margin-bottom: 15px;
+            color: #666;
+        }
+        
+        .duration {
+            display: inline-block;
+            background-color: #e8f4fc;
+            color: var(--secondary-color);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        /* Fee Table */
+        .fee-table-container {
+            overflow-x: auto;
+        }
+        
+        .fee-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            box-shadow: var(--shadow);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .fee-table th {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+        
+        .fee-table td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .fee-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .fee-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        .fee-table .total {
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        .rupees {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        /* Admission Form */
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--secondary-color);
+            outline: none;
+        }
+        
+        .submit-btn {
+            background-color: var(--success-color);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            width: 100%;
+        }
+        
+        .submit-btn:hover {
+            background-color: #219653;
+        }
+        
+        .form-note {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e8f4fc;
+            border-radius: 5px;
+            border-left: 4px solid var(--secondary-color);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--secondary-color);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            nav ul {
+                gap: 15px;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                top: 20px;
+                right: 20px;
+            }
+            
+            .mobile-menu {
+                display: none;
+                width: 100%;
+                margin-top: 15px;
+            }
+            
+            .mobile-menu.active {
+                display: block;
+            }
+            
+            .mobile-menu ul {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero {
+                padding: 50px 0;
+            }
+            
+            .info-card, .subject-card, .form-container {
+                padding: 20px;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .tab-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <div>
+                    <h1>Punjab College of <span>Technology</span></h1>
+                    <p>Excellence in Education Since 1995</p>
+                </div>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav class="mobile-menu" id="mobileMenu">
+                <ul>
+                    <li><a href="#home" class="active" data-tab="home">Home</a></li>
+                    <li><a href="#admission" data-tab="admission">Admission Form</a></li>
+                    <li><a href="#subjects" data-tab="subjects">Subjects</a></li>
+                    <li><a href="#fee" data-tab="fee">Fee Structure</a></li>
+                    <li><a href="#contact" data-tab="contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>Admissions Open for 2024 Academic Year</h2>
+            <p>Punjab College of Technology offers cutting-edge programs in engineering, computer science, business administration, and health sciences. Join our community of innovators and leaders.</p>
+            <a href="#admission" class="cta-button" data-tab="admission">Apply Now</a>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Tab Navigation -->
+        <div class="tabs" id="mainTabs">
+            <button class="tab-btn active" data-tab="college-info">College Information</button>
+            <button class="tab-btn" data-tab="admission-form">Admission Form</button>
+            <button class="tab-btn" data-tab="subjects-info">Subjects Information</button>
+            <button class="tab-btn" data-tab="fee-structure">Fee Structure</button>
+        </div>
+
+        <!-- College Information Tab -->
+        <div id="college-info" class="tab-content active">
+            <h2 class="section-title">About Punjab College of Technology</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <i class="fas fa-history"></i>
+                    <h3>Our History</h3>
+                    <p>Established in 1995, Punjab College of Technology has been at the forefront of technical education in Pakistan. We've produced over 25,000 graduates who are now leaders in their respective fields.</p>
+                </div>
+                
+                <div class="info-card">
+                    <i class="fas fa-bullseye"></i>
+                    <h3>Our Mission</h3>
+                    <p>To provide quality technical education that equips students with the knowledge, skills, and ethical values needed to excel in their professional careers and contribute to society.</p>
+                </div>
+                
+                <div class="info-card">
+                    <i class="fas fa-award"></i>
+                    <h3>Accreditations</h3>
+                    <p>Recognized by the Higher Education Commission (HEC) of Pakistan. Accredited by Pakistan Engineering Council (PEC) and Pakistan Nursing Council (PNC).</p>
+                </div>
+                
+                <div class="info-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Campus Facilities</h3>
+                    <p>State-of-the-art laboratories, modern library with digital resources, sports facilities, hostels, cafeteria, and dedicated career counseling center.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admission Form Tab -->
+        <div id="admission-form" class="tab-content">
+            <h2 class="section-title">Admission Application Form</h2>
+            <div class="form-container">
+                <form id="admissionForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fullName">Full Name <span style="color:var(--accent-color)">*</span></label>
+                            <input type="text" id="fullName" name="fullName" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="fatherName">Father's Name <span style="color:var(--accent-color)">*</span></label>
+                            <input type="text" id="fatherName" name="fatherName" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="cnic">CNIC/B-Form No. <span style="color:var(--accent-color)">*</span></label>
+                            <input type="text" id="cnic" name="cnic" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone Number <span style="color:var(--accent-color)">*</span></label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email Address <span style="color:var(--accent-color)">*</span></label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="dob">Date of Birth <span style="color:var(--accent-color)">*</span></label>
+                            <input type="date" id="dob" name="dob" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="address">Permanent Address <span style="color:var(--accent-color)">*</span></label>
+                        <textarea id="address" name="address" rows="3" required></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="program">Select Program <span style="color:var(--accent-color)">*</span></label>
+                            <select id="program" name="program" required>
+                                <option value="">-- Select Program --</option>
+                                <option value="bs-cs">BS Computer Science</option>
+                                <option value="bs-se">BS Software Engineering</option>
+                                <option value="bscs">BSc Computer Science</option>
+                                <option value="bs-it">BS Information Technology</option>
+                                <option value="bba">BBA (Hons) Business Administration</option>
+                                <option value="bs-eng">BS Electrical Engineering</option>
+                                <option value="bs-nursing">BS Nursing</option>
+                                <option value="d-pharm">Doctor of Pharmacy</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="previousEducation">Previous Education <span style="color:var(--accent-color)">*</span></label>
+                            <select id="previousEducation" name="previousEducation" required>
+                                <option value="">-- Select --</option>
+                                <option value="fsc">F.Sc (Pre-Engineering)</option>
+                                <option value="ics">ICS</option>
+                                <option value="fa">FA</option>
+                                <option value="a-level">A-Level</option>
+                                <option value="dae">DAE</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Additional Information (if any)</label>
+                        <textarea id="message" name="message" rows="3"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Submit Admission Form</button>
+                </form>
+                
+                <div class="form-note">
+                    <p><strong>Note:</strong> After submitting this form, you will receive an email with your application ID and further instructions for submitting required documents and fee payment. Admission processing fee of <strong>PKR 1,000</strong> is non-refundable.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Subjects Information Tab -->
+        <div id="subjects-info" class="tab-content">
+            <h2 class="section-title">Programs & Subjects Offered</h2>
+            <div class="subjects-container">
+                <div class="subject-card">
+                    <h3><i class="fas fa-laptop-code"></i> BS Computer Science</h3>
+                    <p>Comprehensive program covering programming, algorithms, data structures, AI, and software development.</p>
+                    <span class="duration">4 Years | 8 Semesters</span>
+                    <p><strong>Core Subjects:</strong> Programming Fundamentals, Data Structures, Database Systems, Computer Networks, Artificial Intelligence</p>
+                </div>
+                
+                <div class="subject-card">
+                    <h3><i class="fas fa-code"></i> BS Software Engineering</h3>
+                    <p>Focus on software development lifecycle, project management, and quality assurance methodologies.</p>
+                    <span class="duration">4 Years | 8 Semesters</span>
+                    <p><strong>Core Subjects:</strong> Software Requirements Engineering, Software Design & Architecture, Software Testing, Project Management</p>
+                </div>
+                
+                <div class="subject-card">
+                    <h3><i class="fas fa-network-wired"></i> BS Information Technology</h3>
+                    <p>Emphasis on IT infrastructure, networking, cybersecurity, and system administration.</p>
+                    <span class="duration">4 Years | 8 Semesters</span>
+                    <p><strong>Core Subjects:</strong> Computer Networks, Cybersecurity, Web Technologies, System Administration, Cloud Computing</p>
+                </div>
+                
+                <div class="subject-card">
+                    <h3><i class="fas fa-briefcase"></i> BBA (Hons) Business Administration</h3>
+                    <p>Business fundamentals with specializations in Marketing, Finance, HR, and Entrepreneurship.</p>
+                    <span class="duration">4 Years | 8 Semesters</span>
+                    <p><strong>Core Subjects:</strong> Principles of Management, Financial Accounting, Marketing Management, Business Law, Organizational Behavior</p>
+                </div>
+                
+                <div class="subject-card">
+                    <h3><i class="fas fa-bolt"></i> BS Electrical Engineering</h3>
+                    <p>Comprehensive electrical engineering program with power systems, electronics, and control systems.</p>
+                    <span class="duration">4 Years | 8 Semesters</span>
+                    <p><strong>Core Subjects:</strong> Circuit Analysis, Digital Logic Design, Power Systems, Control Systems, Electronics</p>
+                </div>
+                
+                <div class="subject-card">
+                    <h3><i class="fas fa-user-nurse"></i> BS Nursing</h3>
+                    <p>Professional nursing program with clinical practice and healthcare management components.</p>
+                    <span class="duration">4 Years | 8 Semesters</span>
+                    <p><strong>Core Subjects:</strong> Anatomy & Physiology, Medical-Surgical Nursing, Community Health Nursing, Nursing Research, Pharmacology</p>
+                </div>
+                
+                <div class="subject-card">
+                    <h3><i class="fas fa-pills"></i> Doctor of Pharmacy (Pharm-D)</h3>
+                    <p>Professional pharmacy degree focusing on pharmaceutical sciences and clinical pharmacy.</p>
+                    <span class="duration">5 Years | 10 Semesters</span>
+                    <p><strong>Core Subjects:</strong> Pharmaceutics, Pharmacology, Pharmaceutical Chemistry, Pharmacognosy, Clinical Pharmacy</p>
+                </div>
+                
+                <div class="subject-card">
+                    <h3><i class="fas fa-cogs"></i> Associate Degree Programs</h3>
+                    <p>Two-year programs in Computer Science, Information Technology, and Business Administration.</p>
+                    <span class="duration">2 Years | 4 Semesters</span>
+                    <p><strong>Core Subjects:</strong> Programming, Database Management, Web Development, Business Communication, Accounting</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fee Structure Tab -->
+        <div id="fee-structure" class="tab-content">
+            <h2 class="section-title">Fee Structure (Pakistani Rupees)</h2>
+            <div class="fee-table-container">
+                <table class="fee-table">
+                    <thead>
+                        <tr>
+                            <th>Program</th>
+                            <th>Admission Fee</th>
+                            <th>Tuition Fee/Semester</th>
+                            <th>Other Charges/Semester</th>
+                            <th>Total/Semester</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>BS Computer Science</td>
+                            <td class="rupees">PKR 15,000</td>
+                            <td class="rupees">PKR 55,000</td>
+                            <td class="rupees">PKR 10,000</td>
+                            <td class="rupees">PKR 65,000</td>
+                        </tr>
+                        <tr>
+                            <td>BS Software Engineering</td>
+                            <td class="rupees">PKR 15,000</td>
+                            <td class="rupees">PKR 60,000</td>
+                            <td class="rupees">PKR 10,000</td>
+                            <td class="rupees">PKR 70,000</td>
+                        </tr>
+                        <tr>
+                            <td>BS Information Technology</td>
+                            <td class="rupees">PKR 15,000</td>
+                            <td class="rupees">PKR 50,000</td>
+                            <td class="rupees">PKR 10,000</td>
+                            <td class="rupees">PKR 60,000</td>
+                        </tr>
+                        <tr>
+                            <td>BBA (Hons) Business Administration</td>
+                            <td class="rupees">PKR 12,000</td>
+                            <td class="rupees">PKR 45,000</td>
+                            <td class="rupees">PKR 8,000</td>
+                            <td class="rupees">PKR 53,000</td>
+                        </tr>
+                        <tr>
+                            <td>BS Electrical Engineering</td>
+                            <td class="rupees">PKR 20,000</td>
+                            <td class="rupees">PKR 65,000</td>
+                            <td class="rupees">PKR 15,000</td>
+                            <td class="rupees">PKR 80,000</td>
+                        </tr>
+                        <tr>
+                            <td>BS Nursing</td>
+                            <td class="rupees">PKR 18,000</td>
+                            <td class="rupees">PKR 40,000</td>
+                            <td class="rupees">PKR 12,000</td>
+                            <td class="rupees">PKR 52,000</td>
+                        </tr>
+                        <tr>
+                            <td>Doctor of Pharmacy (Pharm-D)</td>
+                            <td class="rupees">PKR 25,000</td>
+                            <td class="rupees">PKR 70,000</td>
+                            <td class="rupees">PKR 15,000</td>
+                            <td class="rupees">PKR 85,000</td>
+                        </tr>
+                        <tr class="total">
+                            <td colspan="4">Approximate Total for 4-Year Degree (8 Semesters)</td>
+                            <td class="rupees">PKR 424,000 - 680,000</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div style="margin-top: 40px; background-color: #e8f4fc; padding: 25px; border-radius: 10px;">
+                <h3 style="color: var(--primary-color); margin-bottom: 15px;">Fee Payment Instructions</h3>
+                <p><strong>Payment Methods:</strong> Fee can be paid through:</p>
+                <ul style="margin-left: 20px; margin-top: 10px; margin-bottom: 15px;">
+                    <li>Bank Draft in favor of "Punjab College of Technology"</li>
+                    <li>Direct deposit in any branch of Allied Bank Limited (Account # 001-2345-6789001)</li>
+                    <li>Online transfer via bank's internet banking</li>
+                    <li>JazzCash/Easypaisa (Merchant Code: PCT2024)</li>
+                </ul>
+                <p><strong>Important Notes:</strong></p>
+                <ul style="margin-left: 20px;">
+                    <li>Admission fee is one-time and non-refundable</li>
+                    <li>Other charges include library, laboratory, and student activity fees</li>
+                    <li>Hostel accommodation available at PKR 25,000 per semester (optional)</li>
+                    <li>Scholarships available for top performers and financially deserving students</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Section -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Contact Information</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Education Lane, Lahore, Pakistan</li>
+                        <li><i class="fas fa-phone"></i> (042) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> admissions@pct.edu.pk</li>
+                        <li><i class="fas fa-globe"></i> www.punjabcollegeoftech.edu.pk</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home" data-tab="home">Home</a></li>
+                        <li><a href="#admission" data-tab="admission">Admission Process</a></li>
+                        <li><a href="#subjects" data-tab="subjects">Programs Offered</a></li>
+                        <li><a href="#fee" data-tab="fee">Fee Structure</a></li>
+                        <li><a href="#">Scholarships</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Office Hours</h3>
+                    <ul>
+                        <li><strong>Monday - Friday:</strong> 9:00 AM - 5:00 PM</li>
+                        <li><strong>Saturday:</strong> 9:00 AM - 1:00 PM</li>
+                        <li><strong>Sunday:</strong> Closed</li>
+                        <li><strong>Admission Office:</strong> Open till 7:00 PM during admission season</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Follow Us</h3>
+                    <ul>
+                        <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+                        <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+                        <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+                        <li><a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a></li>
+                        <li><a href="#"><i class="fab fa-youtube"></i> YouTube</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2024 Punjab College of Technology. All Rights Reserved. | HEC Recognized Institution | PEC Accredited Programs</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('active');
+        });
+        
+        // Tab switching functionality
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+        const navLinks = document.querySelectorAll('nav a');
+        
+        // Function to switch tabs
+        function switchTab(tabId) {
+            // Hide all tab contents
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Remove active class from all tab buttons
+            tabBtns.forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Remove active class from all nav links
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabId).classList.add('active');
+            
+            // Set active state on corresponding tab button
+            document.querySelector(`[data-tab="${tabId}"]`).classList.add('active');
+            
+            // Set active state on corresponding nav link
+            document.querySelector(`nav a[data-tab="${tabId}"]`).classList.add('active');
+            
+            // Close mobile menu if open
+            document.getElementById('mobileMenu').classList.remove('active');
+        }
+        
+        // Add click event listeners to tab buttons
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const tabId = this.getAttribute('data-tab');
+                switchTab(tabId);
+            });
+        });
+        
+        // Add click event listeners to nav links
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const tabId = this.getAttribute('data-tab');
+                switchTab(tabId);
+                
+                // Scroll to main content area
+                document.querySelector('main').scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+        
+        // Handle form submission
+        document.getElementById('admissionForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(this);
+            const applicantName = formData.get('fullName');
+            const program = document.getElementById('program').selectedOptions[0].text;
+            
+            // Show success message
+            alert(`Thank you ${applicantName}! Your application for ${program} has been submitted successfully. You will receive an email with your application ID and further instructions.`);
+            
+            // Reset form
+            this.reset();
+            
+            // Switch to college info tab
+            switchTab('college-info');
+        });
+        
+        // Initialize with home tab
+        switchTab('college-info');
+        
+        // Highlight active tab based on scroll position
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section, .tab-content');
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            if (current) {
+                // Map section IDs to tab IDs
+                const tabMap = {
+                    'home': 'college-info',
+                    'admission': 'admission-form',
+                    'subjects': 'subjects-info',
+                    'fee': 'fee-structure'
+                };
+                
+                if (tabMap[current]) {
+                    switchTab(tabMap[current]);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
